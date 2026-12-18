@@ -2,6 +2,8 @@ import face_recognition
 import cv2
 import os
 import numpy as np
+from PIL import Image, ImageOps
+
 
 # Basic initialization
 video_capture = cv2.VideoCapture(0) # Your own video source
@@ -12,14 +14,20 @@ known_face_encodings = []
 dbfolders = os.listdir(os.path.join(path, "db"))
 known_face_names = []
 for dbfold in dbfolders:
-    dbimgs_dir = os.path.join(path, "db", dbfold)
+    dbimgs_dir = os.path.join(path, 'db', dbfold)
     dbimgs = os.listdir(dbimgs_dir)
     for dbimg in dbimgs:
-        image = face_recognition.load_image_file(os.path.join(dbimgs_dir, dbimg))
-        face_encoding = face_recognition.face_encodings(image)[0]
+        image = Image.open(os.path.join(dbimgs_dir, dbimg))
+        image = ImageOps.exif_transpose(image)
+        image = np.array(image)
+        encodings = face_recognition.face_encodings(image)
+        if not encodings:
+            print(f"No faces found in the image: {dbimg}. Skipping this image.")
+            continue
+        face_encoding = encodings[0]
         known_face_encodings.append(face_encoding)
         known_face_names.append(dbfold)
-
+        
 # Video stream
 face_locations = []
 face_encodings = []

@@ -6,8 +6,8 @@ from PIL import Image, ImageOps
 
 
 # Basic initialization
-video_capture = cv2.VideoCapture(0) # Your own video source
 path = os.getcwd()
+videoCap = 0 # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
 
 # Proccessing faces database
 known_face_encodings = []
@@ -37,6 +37,7 @@ face_locations = []
 face_encodings = []
 face_names = []
 cnt = 0 
+video_capture = cv2.VideoCapture(videoCap)
 
 while True:
     cnt += 1

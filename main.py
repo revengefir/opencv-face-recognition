@@ -20,9 +20,13 @@ for dbfold in dbfolders:
         image = Image.open(os.path.join(dbimgs_dir, dbimg))
         image = ImageOps.exif_transpose(image)
         image = np.array(image)
-        encodings = face_recognition.face_encodings(image)
+        face_locations = face_recognition.face_locations(image)
+        if not face_locations:
+            print(f"No faces found in the image: {dbimg}.")
+            continue    
+        encodings = face_recognition.face_encodings(image, face_locations)
         if not encodings:
-            print(f"No faces found in the image: {dbimg}. Skipping this image.")
+            print(f"No faces found in the image: {dbimg}.")
             continue
         face_encoding = encodings[0]
         known_face_encodings.append(face_encoding)
@@ -37,6 +41,9 @@ cnt = 0
 while True:
     cnt += 1
     ret, frame = video_capture.read()
+    if not ret:
+        print("Failed reading from video source.")
+        break
     face_locations = face_recognition.face_locations(frame)
     face_encodings = face_recognition.face_encodings(frame, face_locations)
     face_names = []

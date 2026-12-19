@@ -23,14 +23,15 @@ while True:
     cnt += 1
     ret, frame = video_capture.read()
     if not ret:
-        print("Failed reading from video source.")
+        print("Failed reading from the video source.")
         break
-    face_locations = face_recognition.face_locations(frame)
-    face_encodings = face_recognition.face_encodings(frame, face_locations)
+    frameForRecognition = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    face_locations = face_recognition.face_locations(frameForRecognition)
+    face_encodings = face_recognition.face_encodings(frameForRecognition, face_locations)
     face_names = []
     # Processing video stream
     for face_encoding in face_encodings:
-        matches = face_recognition.compare_faces(known_face_encodings, face_encoding)
+        matches = face_recognition.compare_faces(known_face_encodings, face_encoding, 0.6)
         name = "Unknown"
         if True in matches:
             first_match_index = matches.index(True)

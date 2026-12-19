@@ -6,7 +6,6 @@ import dbprocess
 
 
 # Basic initialization
-path = os.getcwd()
 videoCap = 0 # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
 
 # Processing faces database

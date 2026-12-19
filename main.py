@@ -2,36 +2,17 @@ import face_recognition
 import cv2
 import os
 import numpy as np
-from PIL import Image, ImageOps
+import dbprocess
 
 
 # Basic initialization
 path = os.getcwd()
 videoCap = 0 # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
 
-# Proccessing faces database
-known_face_encodings = []
-dbfolders = os.listdir(os.path.join(path, "db"))
-known_face_names = []
-for dbfold in dbfolders:
-    dbimgs_dir = os.path.join(path, 'db', dbfold)
-    dbimgs = os.listdir(dbimgs_dir)
-    for dbimg in dbimgs:
-        image = Image.open(os.path.join(dbimgs_dir, dbimg))
-        image = ImageOps.exif_transpose(image)
-        image = np.array(image)
-        face_locations = face_recognition.face_locations(image)
-        if not face_locations:
-            print(f"No faces found in the image: {dbimg}.")
-            continue    
-        encodings = face_recognition.face_encodings(image, face_locations)
-        if not encodings:
-            print(f"No faces found in the image: {dbimg}.")
-            continue
-        face_encoding = encodings[0]
-        known_face_encodings.append(face_encoding)
-        known_face_names.append(dbfold)
-        
+# Processing faces database
+known_face_encodings, known_face_names = dbprocess.faceEncodings()
+
+
 # Video stream
 face_locations = []
 face_encodings = []

@@ -1,3 +1,4 @@
 .vscode
-db/Vova
 db
+__pycache__/
+__pycache__/

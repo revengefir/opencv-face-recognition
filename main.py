@@ -1,16 +1,14 @@
 import face_recognition 
 import cv2
-import os
-import numpy as np
-import dbprocess
+from dbprocess import faceEncodings
+from apihandler import DetectionSender
 
 
 # Basic initialization
 videoCap = 0 # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
 
 # Processing faces database
-known_face_encodings, known_face_names = dbprocess.faceEncodings()
-
+known_face_encodings, known_face_names = faceEncodings()
 
 # Video stream
 face_locations = []
@@ -18,6 +16,7 @@ face_encodings = []
 face_names = []
 cnt = 0 
 video_capture = cv2.VideoCapture(videoCap)
+sender = DetectionSender()
 
 while True:
     cnt += 1
@@ -25,6 +24,7 @@ while True:
     if not ret:
         print("Failed reading from the video source.")
         break
+    frame = cv2.resize(frame, (0, 0), fx=0.4, fy=0.4) # In case of low video resolution comment this line. 
     frameForRecognition = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     face_locations = face_recognition.face_locations(frameForRecognition)
     face_encodings = face_recognition.face_encodings(frameForRecognition, face_locations)
@@ -37,6 +37,7 @@ while True:
             first_match_index = matches.index(True)
             name = known_face_names[first_match_index]
         face_names.append(name)
+    sender.update(face_names)
     # Drawing areas around detected faces
     for (top,right,bottom,left), name in zip(face_locations,face_names):
         cv2.rectangle(frame,(left,top),(right,bottom),(0,0,255),2)
@@ -49,3 +50,4 @@ while True:
 
 video_capture.release()
 cv2.destroyAllWindows()
+sender.close()

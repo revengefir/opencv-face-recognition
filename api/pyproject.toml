@@ -1,0 +1,19 @@
+[project]
+name = "faceRecognitionAPI"
+version = "0.1.0"
+description = "API created using FastAPI to get recognition results from recognizer and store them in sqlite3 database."
+readme = "README.md"
+authors = [
+    { name = "RevengeFir", email = "vladimirvagero@yandex.ru" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standart]>=0.169.0",
+]
+
+[project.scripts]
+api = "api:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

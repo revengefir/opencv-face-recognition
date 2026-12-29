@@ -5,7 +5,7 @@ from apihandler import DetectionSender
 
 
 # Basic initialization
-videoCap = "http://192.168.1.251/mjpeg/1" # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
+videoCap = 0 # Your video source, Example: 0 for webcam, also supports video files and http, rtsp etc. streams
 
 # Processing faces database
 known_face_encodings, known_face_names = faceEncodings()

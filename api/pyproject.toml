@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.15"
 dependencies = [
-    "fastapi[standart]>=0.169.0",
+    "fastapi[standard]>=0.169.0",
 ]
 
 [project.scripts]
@@ -17,3 +17,6 @@ api = "api:main"
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "api"

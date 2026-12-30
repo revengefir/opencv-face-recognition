@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 
-DB_DIR = Path(__file__).resolve().parent / "db"
+DB_DIR = Path(__file__).resolve().parent.parent / "db"
 
 
 def _encode_image(path):

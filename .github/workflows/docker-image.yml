@@ -7,23 +7,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-
-  build:
-
-    runs-on: ubuntu-24.04-arm
-
-    steps:
-    - uses: actions/checkout@v4
-    - name: Build recognizer
-      run: docker build recognizer --tag ghcr.io/revengefir/opencv-recognizer:latest
-    
-    - uses: actions/checkout@v4
-    - name: Build API
-      run: docker build api --tag ghcr.io/revengefir/opencv-recognizer-api:latest
-    
-  push:
-    if: github.event_name == 'push'
-    needs: build
+  build-and-push:
     runs-on: ubuntu-24.04-arm
     permissions:
       contents: read

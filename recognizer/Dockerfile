@@ -1,4 +1,5 @@
 FROM python:3.15-slim
+LABEL org.opencontainers.image.source=https://github.com/revengefir/opencv-face-recognition
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 WORKDIR /recognizer

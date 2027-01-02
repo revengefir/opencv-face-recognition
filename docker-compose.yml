@@ -6,7 +6,7 @@ services:
     environment:
       - API_PORT=8000
       - API_SERVICE_NAME=api
-      - VIDEO_SOURCE=http://192.168.1.251/mjpeg/1
+      - VIDEO_SOURCE=YOUR_VIDEO_SOURCE
     volumes:
       - ./db:/db
     depends_on:

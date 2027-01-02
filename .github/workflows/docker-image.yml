@@ -1,0 +1,23 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build recognizer
+      run: docker build recognizer --file Dockerfile --tag ghcr.io/revengefir/opencv-recognizer:$(date +%s)
+    
+    - uses: actions/checkout@v4
+    - name: Build API
+      run: docker build recognizer --file Dockerfile --tag ghcr.io/revengefir/opencv-recognizer-api:$(date +%s)
+    

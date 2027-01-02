@@ -15,11 +15,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build recognizer
-      run: docker build recognizer --tag ghcr.io/revengefir/opencv-recognizer:$(date +%s) --tag ghcr.io/revengefir/opencv-recognizer:latest
+      run: docker build recognizer --tag ghcr.io/revengefir/opencv-recognizer:latest
     
     - uses: actions/checkout@v4
     - name: Build API
-      run: docker build api --tag ghcr.io/revengefir/opencv-recognizer-api:$(date +%s) --tag ghcr.io/revengefir/opencv-recognizer-api:latest
+      run: docker build api --tag ghcr.io/revengefir/opencv-recognizer-api:latest
     
   push:
     needs: build
@@ -36,9 +36,9 @@ jobs:
     - uses: docker/build-push-action@v6
       with:
         push: true
-        tags: ghcr.io/revengefir/opencv-recognizer:$(date +%s),latest
+        tags: ghcr.io/revengefir/opencv-recognizer:latest
     - uses: docker/build-push-action@v6
       with:
         push: true
-        tags: ghcr.io/revengefir/opencv-recognizer-api:$(date +%s),latest
+        tags: ghcr.io/revengefir/opencv-recognizer-api:latest
       

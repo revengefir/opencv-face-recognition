@@ -1,7 +1,3 @@
-.gitignore
-db
-facerecog 
-.vscode 
-__pycache__ 
-README.md
-api
+.venv
+__pycache__
+

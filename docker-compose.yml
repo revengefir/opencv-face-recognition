@@ -1,0 +1,23 @@
+name: face-recognizer
+services:
+  recognizer:
+    build: ./recognizer
+    container_name: recognizer
+    environment:
+      - API_PORT=8000
+      - API_SERVICE_NAME=api
+      - VIDEO_SOURCE=http://192.168.1.251/mjpeg/1
+    volumes:
+      - ./db:/db
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    container_name: api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./db:/api/db
+    restart: unless-stopped

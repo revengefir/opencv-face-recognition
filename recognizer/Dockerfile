@@ -6,5 +6,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential cmake pkg-config libgl1 libglib2.0-0
 COPY * .
 RUN pip3 install --no-cache-dir --verbose -r requirements.txt 
-RUN mkdir -p db
+RUN mkdir -p /db
 CMD ["python", "main.py"]

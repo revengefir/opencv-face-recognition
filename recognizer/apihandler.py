@@ -2,6 +2,7 @@ import json
 import logging
 from collections import Counter
 from datetime import datetime
+import os
 from zoneinfo import ZoneInfo
 from http.client import HTTPException
 from queue import Full, Queue
@@ -11,7 +12,7 @@ from uuid import uuid4
 
 
 class DetectionSender:
-    def __init__(self, url="http://localhost:8000/detect/"):
+    def __init__(self, url=f"http://{os.environ.get('API_SERVICE_NAME', 'localhost')}:{os.environ.get('API_PORT', 8000)}/detect/"):
         self.url = url
         self._visible = Counter()
         self._pending = Queue(maxsize=32)

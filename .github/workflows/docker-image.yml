@@ -22,6 +22,7 @@ jobs:
       run: docker build api --tag ghcr.io/revengefir/opencv-recognizer-api:$(date +%s) --tag ghcr.io/revengefir/opencv-recognizer-api:latest
     
   push:
+    needs: build
     runs-on: ubuntu-24.04-arm
     permissions: 
       packages: write
